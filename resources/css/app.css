@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Open Sans', sans-serif;
+    }
+}
+
+@layer components {
+    .grid {
+        grid-auto-flow: row dense;
+        grid-auto-rows: minmax(180px, auto);
+    }
+
+    .stretched-link::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 10;
+        content: "";
+    }
+
+    .card .card-shadow {
+        box-shadow: none;
+        transition: box-shadow 0.3s;
+    }
+
+    .card:hover .card-shadow {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .overlay {
+        position: absolute;
+    }
+
+    .overlay * {
+        transition: all 0.2s;
+    }
+
+    .overlay.hoverable > * {
+        opacity: 0;
+    }
+
+    .overlay.hoverable:hover > * {
+        opacity: 1;
+    }
+
+    .overlay .video {
+        width: 80px;
+        height: 80px;
+        border-radius: 9999px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 30;
+        background-color: rgb(191, 219, 254);
+        background-image: url('/frontend/images/content/icon-play.svg');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 24px;
+    }
+
+    ul.breadcrumb {
+        display: flex;
+        font-size: 1.125rem;
+    }
+
+    ul.breadcrumb li + li::before {
+        content: "/";
+        padding: 0 0.5rem;
+        color: #9ca3af;
+    }
+
+    ul.breadcrumb li:last-child {
+        font-weight: 600;
+    }
+
+    .slider {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-image,
+    .hero-caption {
+        min-height: 50vh;
+    }
+
+    @media (min-width: 768px) {
+        .slider {
+            flex-direction: row;
+        }
+
+        .hero-image,
+        .hero-caption {
+            min-height: 90vh;
+        }
+    }
+
+    .slider .thumbnail {
+        display: flex;
+    }
+
+    .slider .thumbnail > div {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    @media (min-width: 768px) {
+        .slider .thumbnail {
+            flex-direction: column;
+        }
+
+        .slider .thumbnail > div {
+            flex-direction: column;
+            overflow: visible;
+        }
+    }
+
+    .slider .thumbnail .item {
+        width: 106px;
+        height: 106px;
+        flex-shrink: 0;
+        padding: 0.25rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .slider .thumbnail .item.selected::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 0.5rem;
+        border: 2px solid rgba(0, 0, 0, 0.5);
+    }
+
+    .slider .preview {
+        flex: 1;
+    }
+
+    .slider .preview .item {
+        height: 320px;
+    }
+
+    @media (min-width: 768px) {
+        .slider .preview .item {
+            height: 600px;
+            max-width: 560px;
+            width: 100%;
+        }
+    }
+
+    a.cart svg g circle.dot {
+        display: none;
+    }
+
+    a.cart.cart-filled svg g circle.dot {
+        display: block;
+    }
+
+    button[disabled] {
+        background-color: #d1d5db;
+        color: #9ca3af;
+        cursor: not-allowed;
+    }
+
+    button[disabled]:hover {
+        background-color: #d1d5db;
+        color: #9ca3af;
+    }
+
+    @media (max-width: 767px) {
+        #menu {
+            position: fixed;
+            background: white;
+            inset: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #menu:not(.active) {
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        #menu.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .accordion ul {
+            height: 0;
+            visibility: hidden;
+            overflow: hidden;
+        }
+
+        .accordion ul.open {
+            height: auto;
+            visibility: visible;
+        }
+    }
+
+    @media (min-width: 768px) {
+        #menu {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            background: transparent;
+            position: relative;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .accordion ul {
+            height: auto;
+            visibility: visible;
+        }
+    }
+}
